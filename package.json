@@ -1,0 +1,58 @@
+{
+  "name": "action-cursor",
+  "displayName": "Action Cursor",
+  "description": "GPU-accelerated cursor trails and particle effects.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "icon": "icon.png",
+  "activationEvents": ["onStartupFinished"],
+  "categories": ["Other"],
+  "publisher": "bxnbxrch",
+  "extensionDependencies": ["be5invis.vscode-custom-css"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "action-cursor.enable",
+        "title": "Action Cursor: Enable / Update"
+      },
+      {
+        "command": "action-cursor.disable",
+        "title": "Action Cursor: Disable"
+      }
+    ],
+    "configuration": {
+      "title": "Action Cursor",
+      "properties": {
+        "actionCursor.preset": {
+          "type": "string",
+          "default": "default",
+          "enum": ["minimal", "subtle", "default", "dramatic", "insane"],
+          "description": "Effect intensity preset"
+        },
+        "actionCursor.trailColor": {
+          "type": "string",
+          "format": "color",
+          "default": "",
+          "description": "Override trail color (e.g. '#FF79C6'). Empty = theme cursor color"
+        },
+        "actionCursor.particleColor": {
+          "type": "string",
+          "format": "color",
+          "default": "",
+          "description": "Override particle color (e.g. '#FF79C6'). Empty = match cursor color"
+        },
+        "actionCursor.glowColor": {
+          "type": "string",
+          "format": "color",
+          "default": "",
+          "description": "Override glow color (e.g. '#FF79C6'). Empty = match trail color"
+        }
+      }
+    }
+  },
+  "enableProposedApi": false,
+  "license": "MIT"
+}
